@@ -1,0 +1,78 @@
+{
+  "brand": {
+    "name": "DAT",
+    "version": "1.0.0",
+    "supportedLocales": ["en", "fr", "es"],
+    "aiEnabled": false
+  },
+  "colors": {
+    "accent": {
+      "primary": "#1d4ed8",
+      "primaryHover": "#1e40af",
+      "ink": "#0f172a",
+      "amber": "#b45309",
+      "emerald": "#047857",
+      "danger": "#be123c"
+    },
+    "themes": {
+      "light": {
+        "bgCanvas": "#f4f6fb",
+        "bgSurface": "rgba(255, 255, 255, 0.72)",
+        "bgElevated": "rgba(255, 255, 255, 0.86)",
+        "textPrimary": "#0f172a",
+        "textSecondary": "#475569",
+        "textMuted": "#64748b",
+        "borderGlass": "rgba(15, 23, 42, 0.12)",
+        "specularHighlight": "rgba(255, 255, 255, 0.85)"
+      },
+      "dark": {
+        "bgCanvas": "#0b0f17",
+        "bgSurface": "rgba(15, 23, 42, 0.66)",
+        "bgElevated": "rgba(30, 41, 59, 0.82)",
+        "textPrimary": "#f1f5f9",
+        "textSecondary": "#cbd5e1",
+        "textMuted": "#94a3b8",
+        "borderGlass": "rgba(241, 245, 249, 0.14)",
+        "specularHighlight": "rgba(255, 255, 255, 0.18)"
+      },
+      "sepia": {
+        "bgCanvas": "#f4ecd8",
+        "bgSurface": "rgba(250, 243, 224, 0.78)",
+        "bgElevated": "rgba(253, 248, 234, 0.90)",
+        "textPrimary": "#2d2417",
+        "textSecondary": "#5c4b34",
+        "textMuted": "#7a664b",
+        "borderGlass": "rgba(45, 36, 23, 0.14)",
+        "specularHighlight": "rgba(255, 252, 240, 0.72)"
+      }
+    }
+  },
+  "glass": {
+    "blurRadiusPx": {
+      "subtle": 12,
+      "standard": 22,
+      "heavy": 32,
+      "lite": 0
+    },
+    "cornerRadiusPx": {
+      "sm": 10,
+      "md": 16,
+      "lg": 22,
+      "xl": 28,
+      "full": 9999
+    }
+  },
+  "typography": {
+    "uiFamily": "Inter, -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, sans-serif",
+    "editorialFamily": "Newsreader, Georgia, 'New York', serif",
+    "monoFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "readerSizeRangePx": { "min": 14, "default": 18, "max": 28 }
+  },
+  "motion": {
+    "springResponse": 0.34,
+    "springDamping": 0.86,
+    "durationFastMs": 150,
+    "durationStandardMs": 260,
+    "respectReducedMotion": true
+  }
+}

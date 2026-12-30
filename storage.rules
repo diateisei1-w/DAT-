@@ -1,0 +1,41 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp|avif)');
+    }
+
+    match /users/{uid}/avatar/{fileName} {
+      allow read: if true;
+      allow write: if isOwner(uid)
+        && isImage()
+        && request.resource.size < 2 * 1024 * 1024;
+    }
+
+    match /users/{uid}/banner/{fileName} {
+      allow read: if true;
+      allow write: if isOwner(uid)
+        && isImage()
+        && request.resource.size < 4 * 1024 * 1024;
+    }
+
+    match /stories/{uid}/{storyId}/cover/{fileName} {
+      allow read: if true;
+      allow write: if isOwner(uid)
+        && isImage()
+        && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

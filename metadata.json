@@ -1,0 +1,6 @@
+{
+  "name": "Vellum",
+  "description": "A customizable reading and writing platform for books, novels, short stories, and fanfiction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

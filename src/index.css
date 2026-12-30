@@ -1,0 +1,367 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-editorial: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Authentic Liquid Glass — Light (Alabaster Paper) */
+  --vellum-bg: #f4f2ec;
+  --vellum-bg-elevated: rgba(255, 255, 255, 0.72);
+  --vellum-bg-solid: #fcfbf8;
+  --vellum-bg-subtle: rgba(235, 232, 224, 0.7);
+  --vellum-ink: #151412;
+  --vellum-ink-muted: #56524a;
+  --vellum-ink-soft: #7e786e;
+  --vellum-border: rgba(23, 22, 20, 0.085);
+  --vellum-border-strong: rgba(23, 22, 20, 0.16);
+
+  /* Customizable accent & layered glass material tokens */
+  --vellum-accent-h: 226;
+  --vellum-accent-s: 68%;
+  --vellum-accent-l: 46%;
+  --vellum-accent: hsl(var(--vellum-accent-h) var(--vellum-accent-s) var(--vellum-accent-l));
+  --vellum-accent-soft: hsla(var(--vellum-accent-h) var(--vellum-accent-s) var(--vellum-accent-l) / 0.11);
+  --vellum-accent-ink: #ffffff;
+
+  --vellum-glass-alpha: 0.68;
+  --vellum-glass-blur: 20px;
+  --vellum-glass-bg: rgba(255, 255, 255, var(--vellum-glass-alpha));
+  --vellum-glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --vellum-glass-bg-subtle: rgba(255, 255, 255, 0.44);
+  --vellum-glass-rim: rgba(255, 255, 255, 0.88);
+  --vellum-glass-rim-dim: rgba(255, 255, 255, 0.36);
+  --vellum-glass-edge: rgba(23, 22, 20, 0.08);
+  --vellum-glass-sheen: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.12) 34%,
+    rgba(255, 255, 255, 0.02) 62%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+
+  --vellum-radius-sm: 8px;
+  --vellum-radius-md: 12px;
+  --vellum-radius-lg: 18px;
+
+  --vellum-density-pad: 14px;
+  --vellum-density-gap: 14px;
+  --vellum-font-scale: 1;
+  --vellum-ui-font: var(--font-sans);
+
+  --vellum-shadow-soft:
+    0 1px 0 var(--vellum-glass-rim) inset,
+    0 -1px 0 rgba(23, 22, 20, 0.04) inset,
+    0 10px 30px -16px rgba(17, 16, 14, 0.16),
+    0 2px 6px -2px rgba(17, 16, 14, 0.06);
+  --vellum-shadow-floating:
+    0 1px 0 var(--vellum-glass-rim) inset,
+    0 -1px 0 rgba(23, 22, 20, 0.05) inset,
+    0 20px 50px -20px rgba(17, 16, 14, 0.22),
+    0 4px 12px -4px rgba(17, 16, 14, 0.08);
+  --vellum-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.94) inset,
+    0 22px 46px -20px rgba(17, 16, 14, 0.24),
+    0 4px 14px -4px rgba(17, 16, 14, 0.08);
+}
+
+.dark {
+  /* Authentic Liquid Glass — Dark (Obsidian Folio) */
+  --vellum-bg: #0b0d11;
+  --vellum-bg-elevated: rgba(24, 27, 34, 0.72);
+  --vellum-bg-solid: #14171d;
+  --vellum-bg-subtle: rgba(31, 35, 44, 0.72);
+  --vellum-ink: #f4f1eb;
+  --vellum-ink-muted: #aaa59c;
+  --vellum-ink-soft: #78736a;
+  --vellum-border: rgba(255, 255, 255, 0.09);
+  --vellum-border-strong: rgba(255, 255, 255, 0.17);
+
+  --vellum-accent-l: 67%;
+  --vellum-accent: hsl(var(--vellum-accent-h) var(--vellum-accent-s) var(--vellum-accent-l));
+  --vellum-accent-soft: hsla(var(--vellum-accent-h) var(--vellum-accent-s) var(--vellum-accent-l) / 0.16);
+  --vellum-accent-ink: #0b0d11;
+
+  --vellum-glass-bg: rgba(20, 23, 30, var(--vellum-glass-alpha));
+  --vellum-glass-bg-strong: rgba(22, 26, 34, 0.84);
+  --vellum-glass-bg-subtle: rgba(255, 255, 255, 0.045);
+  --vellum-glass-rim: rgba(255, 255, 255, 0.16);
+  --vellum-glass-rim-dim: rgba(255, 255, 255, 0.06);
+  --vellum-glass-edge: rgba(255, 255, 255, 0.1);
+  --vellum-glass-sheen: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    rgba(255, 255, 255, 0.00) 62%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+
+  --vellum-shadow-soft:
+    0 1px 0 var(--vellum-glass-rim) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.32) inset,
+    0 14px 36px -18px rgba(0, 0, 0, 0.72),
+    0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --vellum-shadow-floating:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.4) inset,
+    0 24px 60px -20px rgba(0, 0, 0, 0.82),
+    0 6px 16px -4px rgba(0, 0, 0, 0.48);
+  --vellum-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 22px 50px -20px rgba(0, 0, 0, 0.86),
+    0 6px 18px -4px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  html {
+    background-color: var(--vellum-bg);
+    color: var(--vellum-ink);
+    font-family: var(--vellum-ui-font);
+    font-size: calc(15px * var(--vellum-font-scale));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1), color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--vellum-bg);
+    background-image:
+      radial-gradient(64rem 34rem at 10% -8%, hsla(var(--vellum-accent-h) 52% 62% / 0.11), transparent 65%),
+      radial-gradient(50rem 30rem at 92% 4%, rgba(168, 178, 198, 0.12), transparent 64%),
+      radial-gradient(46rem 28rem at 52% 96%, hsla(var(--vellum-accent-h) 38% 54% / 0.06), transparent 68%);
+    background-attachment: fixed;
+    color: var(--vellum-ink);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(64rem 34rem at 12% -10%, hsla(var(--vellum-accent-h) 56% 52% / 0.14), transparent 66%),
+      radial-gradient(48rem 28rem at 90% 6%, rgba(99, 114, 148, 0.12), transparent 62%),
+      radial-gradient(44rem 26rem at 48% 96%, hsla(var(--vellum-accent-h) 44% 40% / 0.08), transparent 66%);
+  }
+
+  h1, h2, h3, .font-display-serif {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vellum-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Layered Liquid Glass primitives with subtle specular light refraction */
+.vellum-glass,
+.vellum-glass-floating,
+.vellum-glass-panel,
+.vellum-glass-subtle {
+  position: relative;
+  background-image: var(--vellum-glass-sheen);
+}
+
+.vellum-glass {
+  background-color: var(--vellum-glass-bg);
+  backdrop-filter: blur(var(--vellum-glass-blur)) saturate(165%) contrast(102%);
+  -webkit-backdrop-filter: blur(var(--vellum-glass-blur)) saturate(165%) contrast(102%);
+  border: 1px solid var(--vellum-glass-edge);
+  box-shadow: var(--vellum-shadow-soft);
+}
+
+.vellum-glass-floating {
+  background-color: var(--vellum-glass-bg);
+  backdrop-filter: blur(calc(var(--vellum-glass-blur) + 4px)) saturate(180%) contrast(103%);
+  -webkit-backdrop-filter: blur(calc(var(--vellum-glass-blur) + 4px)) saturate(180%) contrast(103%);
+  border: 1px solid var(--vellum-glass-edge);
+  box-shadow: var(--vellum-shadow-floating);
+}
+
+.vellum-glass-panel {
+  background-color: var(--vellum-glass-bg-strong);
+  backdrop-filter: blur(calc(var(--vellum-glass-blur) + 6px)) saturate(175%);
+  -webkit-backdrop-filter: blur(calc(var(--vellum-glass-blur) + 6px)) saturate(175%);
+  border: 1px solid var(--vellum-glass-edge);
+  box-shadow: var(--vellum-shadow-floating);
+}
+
+.vellum-glass-subtle {
+  background-color: var(--vellum-glass-bg-subtle);
+  backdrop-filter: blur(calc(var(--vellum-glass-blur) * 0.6)) saturate(145%);
+  -webkit-backdrop-filter: blur(calc(var(--vellum-glass-blur) * 0.6)) saturate(145%);
+  border: 1px solid var(--vellum-border);
+  box-shadow: 0 1px 0 var(--vellum-glass-rim-dim) inset;
+}
+
+.vellum-glass-bar {
+  background-color: var(--vellum-glass-bg);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 100%);
+  backdrop-filter: blur(calc(var(--vellum-glass-blur) + 2px)) saturate(175%);
+  -webkit-backdrop-filter: blur(calc(var(--vellum-glass-blur) + 2px)) saturate(175%);
+  border-bottom: 1px solid var(--vellum-glass-edge);
+  box-shadow: 0 1px 0 var(--vellum-glass-rim-dim) inset, 0 8px 24px -18px rgba(15, 18, 24, 0.22);
+}
+
+.dark .vellum-glass-bar {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 10px 28px -16px rgba(0, 0, 0, 0.65);
+}
+
+.vellum-surface {
+  background-color: var(--vellum-bg-elevated);
+  border: 1px solid var(--vellum-border);
+  box-shadow: 0 1px 0 var(--vellum-glass-rim-dim) inset;
+}
+
+/* Interactive elevation on desktop + crisp active feedback on touchscreens */
+.vellum-interactive {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vellum-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--vellum-shadow-hover);
+    border-color: var(--vellum-border-strong);
+  }
+}
+.vellum-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Adaptive fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vellum-glass,
+  .vellum-glass-floating,
+  .vellum-glass-panel,
+  .vellum-glass-bar {
+    background-color: var(--vellum-bg-solid);
+  }
+  .vellum-glass-subtle {
+    background-color: var(--vellum-bg-elevated);
+  }
+}
+
+/* Lite performance / battery saver mode */
+.vellum-perf-lite .vellum-glass,
+.vellum-perf-lite .vellum-glass-floating,
+.vellum-perf-lite .vellum-glass-panel,
+.vellum-perf-lite .vellum-glass-bar,
+.vellum-perf-lite .vellum-glass-subtle {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-image: none;
+  background-color: var(--vellum-bg-solid);
+}
+
+.vellum-perf-lite body {
+  background-attachment: scroll;
+}
+
+.vellum-radius-sm { border-radius: var(--vellum-radius-sm); }
+.vellum-radius-md { border-radius: var(--vellum-radius-md); }
+.vellum-radius-lg { border-radius: var(--vellum-radius-lg); }
+
+.vellum-accent-bg {
+  background-color: var(--vellum-accent);
+  color: var(--vellum-accent-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 20px -10px hsla(var(--vellum-accent-h) 65% 40% / 0.55);
+}
+
+.vellum-accent-soft {
+  background-color: var(--vellum-accent-soft);
+  color: var(--vellum-accent);
+}
+
+.vellum-accent-text {
+  color: var(--vellum-accent);
+}
+
+.vellum-muted {
+  color: var(--vellum-ink-muted);
+}
+
+.vellum-soft {
+  color: var(--vellum-ink-soft);
+}
+
+.vellum-divider {
+  border-color: var(--vellum-border);
+}
+
+.vellum-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Book cover specular edge sheen */
+.vellum-cover-sheen {
+  box-shadow:
+    inset 4px 0 10px -4px rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset -2px 0 6px -2px rgba(0, 0, 0, 0.28),
+    0 14px 28px -16px rgba(15, 23, 42, 0.48);
+}
+
+@keyframes vellumShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.vellum-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--vellum-bg-subtle) 25%,
+    rgba(255, 255, 255, 0.38) 50%,
+    var(--vellum-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: vellumShimmer 1.5s ease-in-out infinite;
+}
+
+.dark .vellum-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--vellum-bg-subtle) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    var(--vellum-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vellum-border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vellum-ink-soft);
+}
+
+/* Reader subtle ambient glow behind margins (never behind text) */
+.vellum-reader-ambient {
+  background-image:
+    radial-gradient(50rem 36rem at 0% 18%, hsla(var(--vellum-accent-h) 48% 58% / 0.08), transparent 70%),
+    radial-gradient(46rem 34rem at 100% 72%, hsla(var(--vellum-accent-h) 38% 52% / 0.07), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

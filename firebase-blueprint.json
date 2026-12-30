@@ -1,0 +1,657 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly visible author and reader profile data, strictly separated from PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "handle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_\\-]+$" },
+        "bio": { "type": "string", "maxLength": 500 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "location": { "type": "string", "maxLength": 80 },
+        "websiteUrl": { "type": "string", "maxLength": 200 },
+        "isVerifiedAuthor": { "type": "boolean" },
+        "isWriter": { "type": "boolean" },
+        "penName": { "type": "string", "maxLength": 60 },
+        "favoriteGenres": { "type": "array" },
+        "writingInterests": { "type": "string", "maxLength": 400 },
+        "followerCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "publishedCount": { "type": "number" },
+        "profileAccent": { "type": "string", "maxLength": 24 },
+        "profileLayout": { "type": "string", "enum": ["editorial", "gallery", "compact"] },
+        "showStats": { "type": "boolean" },
+        "showReadingLists": { "type": "boolean" },
+        "showActivity": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "isVerifiedAuthor", "followerCount", "followingCount", "publishedCount", "createdAt", "updatedAt"]
+    },
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Owner-only PII, role, and privacy preferences isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["user", "moderator", "admin"] },
+        "subscriptionTier": { "type": "string", "enum": ["free", "supporter", "patron"] },
+        "allowDirectMessages": { "type": "boolean" },
+        "dmPolicy": { "type": "string", "enum": ["everyone", "following", "none"] },
+        "showOnlineStatus": { "type": "boolean" },
+        "emailDigest": { "type": "boolean" },
+        "readingMinutesTotal": { "type": "number" },
+        "chaptersReadTotal": { "type": "number" },
+        "publishingTermsVersion": { "type": "string", "maxLength": 40 },
+        "publishingTermsAcceptedAt": { "type": "string", "maxLength": 40 },
+        "accountStanding": { "type": "string", "enum": ["good", "warned", "suspended", "terminated"] },
+        "isMinorAccount": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "subscriptionTier", "allowDirectMessages", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Independent customization state across App, Library, Reader, Profile, and Navigation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "app": { "type": "object", "description": "Global application Liquid Glass theme & density settings" },
+        "library": { "type": "object", "description": "Personal library shelf layout and card style settings" },
+        "reader": { "type": "object", "description": "Reading canvas typography, paper, spacing, and measure" },
+        "profile": { "type": "object", "description": "Profile banner framing and section visibility" },
+        "navigation": { "type": "object", "description": "Navigation bar density, stickiness, and mobile bar" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "app", "library", "reader", "profile", "navigation", "updatedAt"]
+    },
+    "DeviceSession": {
+      "title": "DeviceSession",
+      "description": "Connected device session metadata managed by the account owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "platform": { "type": "string", "maxLength": 60 },
+        "revoked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "label", "platform", "revoked", "createdAt", "lastActiveAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "Book, novel, short story, poetry collection, or fanfiction work.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "synopsis": { "type": "string", "maxLength": 2000 },
+        "format": { "type": "string", "enum": ["novel", "short_story", "fanfiction", "poetry", "anthology"] },
+        "fandom": { "type": "string", "maxLength": 80 },
+        "primaryGenre": { "type": "string", "maxLength": 40 },
+        "genres": { "type": "array", "description": "Optional multi-genre list" },
+        "subgenres": { "type": "array", "description": "Optional subgenre list" },
+        "themes": { "type": "array", "description": "Optional literary themes" },
+        "moods": { "type": "array", "description": "Optional atmospheric moods" },
+        "tags": { "type": "array", "description": "Up to 10 lowercase tags" },
+        "searchTokens": { "type": "array", "description": "Up to 20 lowercase prefix/word tokens" },
+        "language": { "type": "string", "maxLength": 12 },
+        "rating": { "type": "string", "enum": ["everyone", "teen", "mature"] },
+        "rightsDeclaration": { "type": "string", "maxLength": 600 },
+        "firstPublishedAt": { "type": "string", "maxLength": 40 },
+        "publishingTermsAcceptedAt": { "type": "string", "maxLength": 40 },
+        "moderationState": { "type": "string", "enum": ["active", "correction_requested", "temporarily_hidden", "removed"] },
+        "moderationNote": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["draft", "ongoing", "completed", "hiatus", "removed"] },
+        "visibility": { "type": "string", "enum": ["public", "unlisted", "private"] },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "coverTone": { "type": "string", "maxLength": 32 },
+        "chapterCount": { "type": "number" },
+        "wordCount": { "type": "number" },
+        "readCount": { "type": "number" },
+        "voteCount": { "type": "number" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "authorHandle", "title", "synopsis", "format", "primaryGenre", "tags", "searchTokens", "language", "rating", "status", "visibility", "coverTone", "chapterCount", "wordCount", "readCount", "voteCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "Ordered chapter belonging to a story.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contentMarkdown": { "type": "string", "maxLength": 120000 },
+        "authorNote": { "type": "string", "maxLength": 1000 },
+        "wordCount": { "type": "number" },
+        "readMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "voteCount": { "type": "number" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "storyId", "authorId", "order", "title", "contentMarkdown", "authorNote", "wordCount", "readMinutes", "status", "voteCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "Single vote reaction record per user per chapter.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "storyId", "chapterId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Chapter-level or paragraph-anchored comment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorHandle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_\\-]+$" },
+        "paragraphIndex": { "type": "number" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "isEdited": { "type": "boolean" },
+        "isHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "storyId", "chapterId", "authorId", "authorName", "authorHandle", "paragraphIndex", "body", "isEdited", "isHidden", "createdAt", "updatedAt"]
+    },
+    "LibraryEntry": {
+      "title": "LibraryEntry",
+      "description": "User shelf entry and reading progress for a story.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "coverTone": { "type": "string", "maxLength": 32 },
+        "shelf": { "type": "string", "enum": ["reading", "saved", "completed", "archived"] },
+        "lastChapterId": { "type": "string", "maxLength": 128 },
+        "lastChapterOrder": { "type": "number" },
+        "scrollProgress": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storyId", "uid", "storyTitle", "authorName", "coverTone", "shelf", "lastChapterOrder", "scrollProgress", "updatedAt"]
+    },
+    "ReadingList": {
+      "title": "ReadingList",
+      "description": "Curated reading list owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "storyCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "description", "visibility", "storyCount", "createdAt", "updatedAt"]
+    },
+    "ReadingListItem": {
+      "title": "ReadingListItem",
+      "description": "Reference to a story within a reading list.",
+      "type": "object",
+      "properties": {
+        "storyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "storyTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "coverTone": { "type": "string", "maxLength": 32 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storyId", "storyTitle", "authorName", "coverTone", "addedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Subscription edge from follower to author.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "targetHandle": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_\\-]+$" },
+        "notifyOnPublish": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetId", "targetName", "targetHandle", "notifyOnPublish", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User activity notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["comment", "vote", "follow", "chapter", "message", "system"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "targetPath": { "type": "string", "maxLength": 200 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "actorId", "type", "summary", "targetPath", "read", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1:1 messaging thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantA": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantB": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantAName": { "type": "string", "maxLength": 60 },
+        "participantBName": { "type": "string", "maxLength": 60 },
+        "lastMessagePreview": { "type": "string", "maxLength": 140 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantA", "participantB", "participantAName", "participantBName", "lastMessagePreview", "lastMessageAt", "createdAt"]
+    },
+    "ConversationMember": {
+      "title": "ConversationMember",
+      "description": "Membership marker gating message reads and writes.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "joinedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderId", "body", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report filed by a user against content or an account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["story", "chapter", "comment", "user", "message", "club_post"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetTitle": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "enum": ["spam", "harassment", "plagiarism", "copyright", "illegal_content", "minor_safety", "age_rating", "impersonation", "inappropriate", "other"] },
+        "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+        "actionTaken": { "type": "string", "maxLength": 40 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "targetTitle", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Privileged admin/moderator membership record managed outside client SDKs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["moderator", "admin"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "grantedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Sensitive action audit trail readable only by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "action", "targetId", "summary", "createdAt"]
+    },
+    "StorySeries": {
+      "title": "StorySeries",
+      "description": "Multi-book series owned by an author.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 600 },
+        "storyCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "title"]
+    },
+    "ChapterVersion": {
+      "title": "ChapterVersion",
+      "description": "Saved draft snapshot for chapter version history and restore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "storyId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "contentMarkdown": { "type": "string", "maxLength": 120000 },
+        "wordCount": { "type": "number" },
+        "label": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chapterId", "storyId", "authorId", "contentMarkdown"]
+    },
+    "BookmarkItem": {
+      "title": "BookmarkItem",
+      "description": "Private reader bookmark on a story paragraph.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "storyId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "excerpt": { "type": "string", "maxLength": 600 },
+        "note": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["id", "uid", "storyId", "chapterId"]
+    },
+    "AnnotationItem": {
+      "title": "AnnotationItem",
+      "description": "Private reader highlight and study note.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "storyId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "highlightedText": { "type": "string", "maxLength": 1000 },
+        "note": { "type": "string", "maxLength": 1500 },
+        "color": { "type": "string", "enum": ["amber", "sky", "sage", "rose"] }
+      },
+      "required": ["id", "uid", "storyId", "chapterId", "color"]
+    },
+    "ReadingClub": {
+      "title": "ReadingClub",
+      "description": "Community reading club, writing circle, genre lounge, or fandom space.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "enum": ["book_club", "writing_circle", "fandom", "genre"] },
+        "genre": { "type": "string", "maxLength": 40 },
+        "memberCount": { "type": "number" },
+        "postCount": { "type": "number" }
+      },
+      "required": ["id", "ownerId", "name", "category"]
+    },
+    "ClubPost": {
+      "title": "ClubPost",
+      "description": "Discussion post inside a reading club.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clubId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 3000 }
+      },
+      "required": ["id", "clubId", "authorId", "title", "body"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Admin-published platform announcement displayed in Discover.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 600 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "authorId", "title", "body", "active"]
+    },
+    "GenreDefinition": {
+      "title": "GenreDefinition",
+      "description": "Admin-managed multilingual literary genre taxonomy entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 48 },
+        "category": { "type": "string", "enum": ["romance", "fantasy", "scifi", "mystery", "drama", "other"] },
+        "nameEn": { "type": "string", "maxLength": 48 },
+        "nameFr": { "type": "string", "maxLength": 48 },
+        "nameEs": { "type": "string", "maxLength": 48 },
+        "subgenres": { "type": "array" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "category", "nameEn", "nameFr", "nameEs", "subgenres", "active"]
+    },
+    "UserGoalsDoc": {
+      "title": "UserGoalsDoc",
+      "description": "Owner-only transparent reading preferences, optional reading challenges, and private writer goals.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "readingPrefs": { "type": "object" },
+        "challenge": { "type": "object" },
+        "writerGoal": { "type": "object" }
+      },
+      "required": ["uid", "readingPrefs", "challenge", "writerGoal"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Admin-managed freemium plans, payment provider flags, commission rate, and regional notices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "paymentsEnabled": { "type": "boolean" },
+        "paymentProvider": { "type": "string", "enum": ["none", "stripe", "app_store", "google_play"] },
+        "monetizationEnabled": { "type": "boolean" },
+        "platformCommissionPct": { "type": "number" },
+        "minimumPayoutCents": { "type": "number" },
+        "plans": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "paymentsEnabled", "paymentProvider", "monetizationEnabled", "platformCommissionPct", "minimumPayoutCents", "plans"]
+    },
+    "UserEntitlement": {
+      "title": "UserEntitlement",
+      "description": "Server-authoritative subscription entitlement written only by verified webhooks or admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "tier": { "type": "string", "enum": ["free", "supporter", "patron"] },
+        "status": { "type": "string", "enum": ["free", "active", "trialing", "past_due", "canceled", "expired"] },
+        "provider": { "type": "string", "enum": ["none", "stripe", "app_store", "google_play"] },
+        "cancelAtPeriodEnd": { "type": "boolean" }
+      },
+      "required": ["uid", "tier", "status", "provider"]
+    },
+    "BillingTransaction": {
+      "title": "BillingTransaction",
+      "description": "Read-only verified payment transaction record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "amountCents": { "type": "number" },
+        "currency": { "type": "string" },
+        "provider": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "amountCents", "currency", "provider", "status"]
+    },
+    "PayoutRequest": {
+      "title": "PayoutRequest",
+      "description": "Author payout request reviewed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "amountCents": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "paid", "rejected"] }
+      },
+      "required": ["id", "authorId", "amountCents", "currency", "status"]
+    },
+    "CopyrightReport": {
+      "title": "CopyrightReport",
+      "description": "Copyright infringement notice, counter-notice, attribution appeal, or impersonation report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "claimantId": { "type": "string" },
+        "type": { "type": "string", "enum": ["infringement", "counter_notice", "attribution_appeal", "impersonation"] },
+        "targetStoryId": { "type": "string" },
+        "goodFaithConfirmed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["submitted", "reviewing", "action_taken", "dismissed", "restored"] }
+      },
+      "required": ["id", "claimantId", "type", "targetStoryId", "goodFaithConfirmed", "status"]
+    },
+    "LiteraryEvent": {
+      "title": "LiteraryEvent",
+      "description": "Literary competition, writing challenge, award, or salon.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizerId": { "type": "string" },
+        "category": { "type": "string", "enum": ["competition", "challenge", "award", "salon"] },
+        "status": { "type": "string", "enum": ["upcoming", "open", "judging", "completed"] },
+        "titleEn": { "type": "string" },
+        "entryCount": { "type": "number" }
+      },
+      "required": ["id", "organizerId", "category", "status", "titleEn", "entryCount"]
+    },
+    "EventEntry": {
+      "title": "EventEntry",
+      "description": "Author story submission inside a literary event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "eventId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "storyId": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "shortlisted", "winner", "withdrawn"] }
+      },
+      "required": ["id", "eventId", "authorId", "storyId", "status"]
+    },
+    "ModerationActionRecord": {
+      "title": "ModerationActionRecord",
+      "description": "Immutable human-led moderation decision record citing a published policy section.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "moderatorId": { "type": "string" },
+        "reportId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "affectedAuthorId": { "type": "string" },
+        "action": { "type": "string" },
+        "reason": { "type": "string" },
+        "policySection": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "moderatorId", "targetType", "targetId", "action", "policySection", "createdAt"]
+    },
+    "ModerationAppeal": {
+      "title": "ModerationAppeal",
+      "description": "Author appeal requesting human review of a moderation decision.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["story", "chapter", "comment", "account"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "statement": { "type": "string", "minLength": 20, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["submitted", "under_review", "upheld", "overturned"] },
+        "resolutionNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "targetType", "targetId", "statement", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Public author and reader profiles" },
+    "/users/{uid}/private/account": { "schema": { "$ref": "#/entities/PrivateAccount" }, "description": "Owner-only PII and account settings" },
+    "/users/{uid}/private/preferences": { "schema": { "$ref": "#/entities/UserPreferences" }, "description": "Owner-only independent customization themes" },
+    "/users/{uid}/private/goals": { "schema": { "$ref": "#/entities/UserGoalsDoc" }, "description": "Owner-only reading preferences, challenges, and writer goals" },
+    "/users/{uid}/private/notificationPrefs": { "schema": { "type": "object" }, "description": "Owner-only in-app/email/push notification preferences" },
+    "/users/{uid}/devices/{deviceId}": { "schema": { "$ref": "#/entities/DeviceSession" }, "description": "Owner-managed connected devices" },
+    "/users/{uid}/library/{storyId}": { "schema": { "$ref": "#/entities/LibraryEntry" }, "description": "Personal library shelves and reading progress" },
+    "/users/{uid}/bookmarks/{bookmarkId}": { "schema": { "$ref": "#/entities/BookmarkItem" }, "description": "Owner-only chapter bookmarks" },
+    "/users/{uid}/annotations/{annotationId}": { "schema": { "$ref": "#/entities/AnnotationItem" }, "description": "Owner-only highlights and private notes" },
+    "/users/{uid}/storyFollows/{storyId}": { "schema": { "type": "object" }, "description": "Stories followed for new chapter alerts" },
+    "/users/{uid}/readingHistory/{storyId}": { "schema": { "type": "object" }, "description": "Recently read stories and minutes spent" },
+    "/users/{uid}/blocked/{blockedUid}": { "schema": { "type": "object" }, "description": "Blocked user list" },
+    "/users/{uid}/readingLists/{listId}": { "schema": { "$ref": "#/entities/ReadingList" }, "description": "User-curated reading lists" },
+    "/users/{uid}/readingLists/{listId}/items/{storyId}": { "schema": { "$ref": "#/entities/ReadingListItem" }, "description": "Stories inside a reading list" },
+    "/users/{uid}/following/{targetId}": { "schema": { "$ref": "#/entities/FollowEdge" }, "description": "Author subscription edges" },
+    "/users/{uid}/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Private activity notifications" },
+    "/series/{seriesId}": { "schema": { "$ref": "#/entities/StorySeries" }, "description": "Author-managed story series" },
+    "/stories/{storyId}": { "schema": { "$ref": "#/entities/Story" }, "description": "Published and draft stories" },
+    "/stories/{storyId}/chapters/{chapterId}": { "schema": { "$ref": "#/entities/Chapter" }, "description": "Chapters inside a story" },
+    "/stories/{storyId}/chapters/{chapterId}/versions/{versionId}": { "schema": { "$ref": "#/entities/ChapterVersion" }, "description": "Chapter version snapshots" },
+    "/stories/{storyId}/chapters/{chapterId}/votes/{uid}": { "schema": { "$ref": "#/entities/Vote" }, "description": "Single vote reaction per user per chapter" },
+    "/stories/{storyId}/chapters/{chapterId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Chapter and paragraph-anchored comments" },
+    "/stories/{storyId}/chapters/{chapterId}/comments/{commentId}/reactions/{uid}": { "schema": { "type": "object" }, "description": "Comment heart reactions" },
+    "/clubs/{clubId}": { "schema": { "$ref": "#/entities/ReadingClub" }, "description": "Community reading clubs and writing circles" },
+    "/clubs/{clubId}/members/{uid}": { "schema": { "type": "object" }, "description": "Club membership records" },
+    "/clubs/{clubId}/posts/{postId}": { "schema": { "$ref": "#/entities/ClubPost" }, "description": "Club discussion threads" },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "1:1 direct message conversations" },
+    "/conversations/{conversationId}/members/{uid}": { "schema": { "$ref": "#/entities/ConversationMember" }, "description": "Conversation membership gate" },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Direct messages" },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Admin platform announcements" },
+    "/genres/{genreId}": { "schema": { "$ref": "#/entities/GenreDefinition" }, "description": "Admin-managed multilingual literary genre taxonomy" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Content and user moderation reports" },
+    "/moderationActions/{actionId}": { "schema": { "$ref": "#/entities/ModerationActionRecord" }, "description": "Immutable human-led moderation action history" },
+    "/moderationAppeals/{appealId}": { "schema": { "$ref": "#/entities/ModerationAppeal" }, "description": "Author appeals awaiting human review" },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Trusted admin/moderator registry" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Append-only security audit trail" },
+    "/config/platform": { "schema": { "$ref": "#/entities/PlatformConfig" }, "description": "Public-read, admin-write freemium & operations configuration" },
+    "/users/{uid}/private/entitlement": { "schema": { "$ref": "#/entities/UserEntitlement" }, "description": "Server-authoritative subscription entitlement" },
+    "/users/{uid}/transactions/{txId}": { "schema": { "$ref": "#/entities/BillingTransaction" }, "description": "Owner-readable verified billing history" },
+    "/payoutRequests/{payoutId}": { "schema": { "$ref": "#/entities/PayoutRequest" }, "description": "Author payout requests reviewed by admins" },
+    "/copyrightReports/{reportId}": { "schema": { "$ref": "#/entities/CopyrightReport" }, "description": "Copyright notices, counter-notices, and attribution appeals" },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/LiteraryEvent" }, "description": "Literary events, competitions, challenges, and awards" },
+    "/events/{eventId}/entries/{entryId}": { "schema": { "$ref": "#/entities/EventEntry" }, "description": "Author submissions to literary events" }
+  }
+}
